@@ -1,0 +1,56 @@
+﻿@{
+    ViewData["Title"] = "Türkçe Dil Laboratuvarı";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Turkish Grammar Lab</h1>
+    <hr />
+</div>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6 card shadow p-4">
+            <h4>Cümle Oluşturucu</h4>
+            
+            <label class="mt-2">Zamir:</label>
+            <select id="pronoun" class="form-control">
+                <option value="Ben">Ben</option>
+                <option value="Sen">Sen</option>
+            </select>
+
+            <label class="mt-2">Sıfat:</label>
+            <input type="text" id="adjective" class="form-control" placeholder="Örn: Genç, Yorgun">
+
+            <label class="mt-2">Durum:</label>
+            <select id="mod" class="form-control">
+                <option value="0">Olumlu</option>
+                <option value="1">Olumsuz</option>
+            </select>
+
+            <button onclick="generate()" class="btn btn-primary mt-3 w-100">Cümleyi Kur</button>
+
+            <div id="resultArea" class="mt-4 alert alert-success d-none">
+                <h5 id="resultText" class="text-center"></h5>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    async function generate() {
+        const p = document.getElementById("pronoun").value;
+        const a = document.getElementById("adjective").value;
+        const m = document.getElementById("mod").value;
+
+        // API'ye istek gönderiyoruz
+        const response = await fetch(`/api/grammar/build?pronoun=${p}&adjective=${a}&mod=${m}`);
+        const data = await response.json();
+
+        // Sonucu ekrana yazdırıyoruz
+        const resultArea = document.getElementById("resultArea");
+        const resultText = document.getElementById("resultText");
+        
+        resultArea.classList.remove("d-none");
+        resultText.innerText = data.sentence;
+    }
+</script>
